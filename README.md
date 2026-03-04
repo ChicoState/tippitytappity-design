@@ -29,4 +29,18 @@ classDiagram
         + get_wpm(Words) int
         + get_accuracy(Words) int
   }
+  class User *-- History{
+        - user_name: string
+        - password: string
+        - history
+        + get_user_name() string
+        + login(user_name: string, password: string)
+        + get_history() History
+  }
+  class History{
+        - past_wpm: vector~int~
+        - past_accuracy vector~int~
+        - get_past_wpm() vector~int~ 
+        - get_past_accuracy() vector~int~
+  }
 ```
