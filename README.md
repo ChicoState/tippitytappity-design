@@ -7,17 +7,38 @@ tippitytappity is a program to practice typing
 
 ```mermaid
 classDiagram
-  ExampleParent <|-- ExampleChild
-  class ExampleParent{
-        - name: string
-        - email: string
-        - password: string
-        + login(user: string, pass: string) boolean
-        + get_email() string
+  Typing <|-- Skills
+  Typing <|-- History
+  Skills <|-- History
+  class Typing{
+        - time: double
+        - keystroke: char
+        - word: string
+        - wordList: vector~string~
+        - randomWord(worldList)
+        - matchKeyToWord(words,keystroke)
+        - measureTime(time)
+        + getWPM()
+
   }
-  class ExampleChild{
-        - badges vector~string~
-        + add_badge(title: string)
-        + get_badges() vector~string~
+  class Skills{
+        + rank: int
+        - accuracy: float
+        - speed: double
+        - calcAcc()
+        - calcSpeed()
+  }
+
+  class History {
+        - attemptCount: int
+        - attemptTracker: vector~Skill~
+        - userName: strings
+        - users: vector~string~
+        - trackUser(attemptTracker,user)
+
+
+
   }
 ```
+
+
