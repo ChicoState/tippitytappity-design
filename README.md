@@ -4,20 +4,32 @@ tippitytappity is a program to practice typing
 
 
 ## Data model
-
+<!-- ref: https://mermaid.js.org/syntax/classDiagram.html -->
 ```mermaid
 classDiagram
-  ExampleParent <|-- ExampleChild
-  class ExampleParent{
-        - name: string
-        - email: string
-        - password: string
-        + login(user: string, pass: string) boolean
-        + get_email() string
+
+  RunesArray o-- Rune
+  class RunesArray{
+        # Runes unordered_map~character, Rune~
+        + addRune(rune: char)
+        + removeRune(rune: char)
+        + printRunes()
+        + getStatsByRune(rune: char) float
+        + getAllRuneStats() unorded_map~character, float~
   }
-  class ExampleChild{
-        - badges vector~string~
-        + add_badge(title: string)
-        + get_badges() vector~string~
+
+  RunesArray <|-- PlayerInformation
+  class PlayerInformation{
+        + updatePlayerStats(levelArray : RunesArray&)        
   }
+
+  class Rune{
+        - rune: char
+        - ratioCorrect: float
+        + printRune()
+        + getRune() 
+        + updateRatioCorrect(Instance : bool)
+        + getRatioCorrect()
+  }
+
 ```
