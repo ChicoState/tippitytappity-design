@@ -8,6 +8,7 @@ tippitytappity is a program to practice typing
 ```mermaid
 classDiagram
   Words *-- Word
+  User *-- History
   class Words{
         - words: vector~Word~
         - index: int
@@ -29,7 +30,7 @@ classDiagram
         + get_wpm(Words) int
         + get_accuracy(Words) int
   }
-  class User *-- History{
+  class User{
         - user_name: string
         - password: string
         - history
